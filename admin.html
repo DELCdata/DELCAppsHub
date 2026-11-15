@@ -814,7 +814,7 @@ try {
 
 // ── Backups: restore from the nightly copy (2026-11-14). Every request re-checks the admin's password hash in the database. ──
 const BK = {user: '', hash: '', nights: [], table: null, picked: new Set()};
-const APPN = [['board_', 'delcBOARD'], ['fac_', 'delcFACILITIES'], ['events', 'delcEVENTS'], ['fb_', 'delcEVENTS'], ['pantry_', 'delcPANTRY'], ['pet_', 'delcPETPANTRY'], ['att_', 'delcATTENDANCE'], ['people_', 'delcPEOPLE'], ['edu_', 'delcEDUCATION'], ['seat_', 'delcDINING.EVENT'], ['mug_', 'Motivational Mug'], ['hub_', 'DELC Apps Hub'], ['backups', 'Old backups']];
+const APPN = [['board_', 'delcBOARD'], ['fac_', 'delcFACILITIES'], ['events', 'delcEVENTS'], ['fb_', 'delcEVENTS'], ['pantry_', 'delcPANTRY'], ['pet_', 'delcPETPANTRY'], ['att_', 'delcATTENDANCE'], ['people_', 'delcPEOPLE'], ['edu_', 'delcEDUCATION'], ['seat_', 'delcDINING.EVENT'], ['mug_', 'delcMUG'], ['hub_', 'DELC Apps Hub'], ['backups', 'Old backups']];
 const appOf = t => (APPN.find(([p]) => t.startsWith(p)) || [, 'Other'])[1];
 const nice = t => t.replace(/^(board|fac|fb|pantry|pet|att|people|edu|seat|mug|hub)_/, '').replace(/_/g, ' ');
 const bkWhen = ts => new Date(ts).toLocaleString('en-US', {weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
