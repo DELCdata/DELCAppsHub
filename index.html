@@ -7,6 +7,36 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script id="delc-guard">/* DELC input guard (2026-11-27) — same block in every delcAPP.
+ 1) Windows: a click on a window's dark background only counts when the press started there too. Dragging to highlight
+    words in a box and letting go outside the window no longer closes it.
+ 2) Date & time boxes: browsers report a change as soon as one part (like the hour) is typed, and apps that redraw on a
+    change threw the cursor out before the minutes. Typed changes now wait until you leave the box or press Enter.
+    Picking from the calendar pop-up is not held. */
+(function(){
+  var down=null;
+  window.addEventListener('mousedown',function(e){down=e.target;},true);
+  window.addEventListener('click',function(e){
+    var s=down,t=e.target;down=null;
+    if(!s||s===t||!t||!t.contains||!t.contains(s))return;
+    var inBox=s.closest&&s.closest('input,textarea,select,[contenteditable]');
+    var sel='';try{sel=String(window.getSelection()||'');}catch(x){}
+    if(inBox||sel){e.stopImmediatePropagation();e.preventDefault();}
+  },true);
+  if(window.DELC_NO_DATE_HOLD)return;
+  function dt(t){return !!(t&&t.tagName==='INPUT'&&/^(date|time|datetime-local|month|week)$/.test(t.type));}
+  function flush(t){t.__dh=0;if(!t.__dp)return;t.__dp=0;
+    ['input','change'].forEach(function(n){var ev=new Event(n,{bubbles:true});ev.__delcReplay=1;t.dispatchEvent(ev);});}
+  window.addEventListener('keydown',function(e){var t=e.target;if(!dt(t))return;
+    if(e.key==='Enter'){flush(t);return;}
+    if(e.key&&(e.key.length===1||/^(Backspace|Delete|ArrowUp|ArrowDown)$/.test(e.key)))t.__dh=1;},true);
+  function hold(e){var t=e.target;if(dt(t)&&t.__dh&&!e.__delcReplay){e.stopImmediatePropagation();t.__dp=1;}}
+  window.addEventListener('input',hold,true);
+  window.addEventListener('change',hold,true);
+  window.addEventListener('focusout',function(e){if(dt(e.target))flush(e.target);},true);
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DELC Apps Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -146,7 +176,7 @@ let APPS = [], SESSION = null;
 function greet(session) { const h = new Date().getHours(); const first = String(session.displayName || session.username || '').split(' ')[0];
   $('greet').textContent = `${h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'}${first ? ', ' + first : ''}`; }
 function tile(a) {
-  return `<a class="tile" data-app="${esc(a.key)}" href="${esc(a.url)}" target="_blank" rel="noopener">
+  return `<a class="tile" data-app="${esc(a.key)}" href="${esc(a.url)}">
     <div class="top"><span class="ic" aria-hidden="true">${esc(a.icon || '📱')}</span><span class="nm">${nameHtml(a.name)}</span></div>
     <div class="bd"><div class="ds">${esc(a.description || '')}</div><div class="go">Open →</div></div></a>`;
 }
