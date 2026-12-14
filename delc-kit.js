@@ -79,7 +79,7 @@
     /* full church logo for sign-in cards */
     logoImg: function (alt) { return '<img class="delc-logo" src="' + LOGO + '" alt="' + esc(alt || CHURCH) + '">'; },
     /* "Apps" button back to the Hub */
-    appsLink: function (label) { return '<a class="delc-apps" href="' + HUB + '" title="Back to the DELC Apps Hub">' + esc(label || 'Apps') + '</a>'; },
+    appsLink: function (label) { return '<a class="delc-apps" href="' + HUB + '" title="Back to the DELC Apps Hub Home page">' + esc(label || 'Home') + '</a>'; }, /* label was "Apps" until 2026-12-13 */
     /* top of every printed page. title and sub are plain text; right is HTML the app has already made safe. */
     letterhead: function (o) { o = o || {};
       return '<div class="delc-lh"><img src="' + LOGO + '" alt="DELC"><div class="lh-main"><div class="lh-org">' + esc(o.org || CHURCH) + '</div><div class="lh-title">' + esc(o.title || '') + '</div>' +

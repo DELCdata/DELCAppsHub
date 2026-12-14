@@ -149,7 +149,7 @@ tr.row-hidden td{opacity:.6}
   <div class="top-nav">
     <div class="nav-title"><span class="delc-wm">delc<b>ADMIN</b></span></div>
     <span class="nav-sub" id="welcome-msg"></span>
-    <a class="nav-btn delc-hbtn" href="./index.html">Apps</a>
+    <a class="nav-btn delc-hbtn" href="./index.html">Home</a>
     <button class="nav-btn delc-hbtn" id="logout-btn">Sign out</button>
   </div>
   <div class="content">
@@ -985,5 +985,13 @@ logoutBtn.addEventListener('click', function () {
 });
 </script>
 
+<script id="delc-home-link">/* 2026-12-13: the header's Home button (was "Apps") goes back to the Hub you came from.
+   The Hub pages remember themselves in localStorage "delc_hub_home"; only the TEST Hub needs a redirect. */
+(function(){var RX=/^https:\/\/delcdata\.github\.io\/DELCAppsHub\/(index\.html)?([?#].*)?$/i;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');
+if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!RX.test(a.href))return;
+var h='';try{h=localStorage.getItem('delc_hub_home')||'';}catch(x){}
+if(/^https:\/\/delcdata\.github\.io\/DELCAppsHub\/test\/$/i.test(h)){e.preventDefault();location.href=h;}},true);})();
+</script>
 </body>
 </html>
